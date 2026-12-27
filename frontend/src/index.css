@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f7f7;
+  --bg-subtle: #f0f0f0;
+  --text-primary: #171717;
+  --text-secondary: #777777;
+  --text-muted: #a0a0a0;
+  --border-color: #e7e7e7;
+  --accent-pink: #ff2d8d;
+  --accent-pink-hover: #e91e78;
+  --accent-pink-soft: #fff0f6;
+  --status-success: #198754;
+  --status-warning: #d97706;
+  --status-error: #dc3545;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom crisp editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcdcdc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #171717;
+}
+
+/* Editorial micro-label utility */
+.micro-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 2px;
+}
+
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Subtle horizontal scan shimmer for analysis mode */
+@keyframes editorial-scan {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+.scan-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 45, 141, 0.25) 45%,
+    #ff2d8d 50%,
+    rgba(255, 45, 141, 0.25) 55%,
+    transparent 100%
+  );
+  animation: editorial-scan 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Subtle editorial glitch flicker for hero accent / analysis state */
+@keyframes micro-glitch {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  93% {
+    transform: translate(-1.5px, 0.5px);
+    opacity: 0.92;
+  }
+  94.5% {
+    transform: translate(1.5px, -0.5px);
+    opacity: 1;
+  }
+  96% {
+    transform: translate(0, 0);
+    opacity: 0.96;
+  }
+}
+
+.glitch-subtle {
+  animation: micro-glitch 8.5s steps(1, end) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam::after,
+  .glitch-subtle {
+    animation: none !important;
+  }
+}

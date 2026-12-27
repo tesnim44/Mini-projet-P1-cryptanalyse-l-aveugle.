@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#FF2D8D"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F7F7"
+textColor = "#171717"
+borderColor = "#E7E7E7"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+baseRadius = "0px"
+buttonRadius = "0px"
+showWidgetBorder = true
+paddingTop = "0.5rem"
+paddingBottom = "2rem"
+greenColor = "#198754"
+orangeColor = "#D97706"
+redColor = "#DC3545"

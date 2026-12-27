@@ -1,0 +1,25 @@
+@'
+.venv/
+venv/
+env/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.agents/
+.claude/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
+'@ | Set-Content -Path .gitignore -Encoding ascii
